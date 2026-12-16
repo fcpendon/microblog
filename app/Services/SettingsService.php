@@ -53,7 +53,6 @@ class SettingsService
     {
         /** @var User $user */
         $user = Auth::user();
-        $params['password'] = bcrypt($data['password']);
 
         $user->update($params);
         $user->tokens()->delete();

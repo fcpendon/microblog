@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Demo User',
                 'username' => 'demo.user',
-                'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
+                'password' => 'password',
                 'email' => 'demo.user@microblog.com',
                 'email_verified_at' => now(),
             ]

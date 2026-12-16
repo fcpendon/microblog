@@ -9,9 +9,7 @@ class UserService
 {
     public function create(array $data): User
     {
-        $user = new User($data);
-        $user->password = $user->password ? bcrypt($user->password) : null;
-        $user->save();
+        $user = User::create($data);
 
         return $user->fresh();
     }
