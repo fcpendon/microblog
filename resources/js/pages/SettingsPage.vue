@@ -23,12 +23,12 @@ const user = computed(() => ({
     </header>
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-[18rem_minmax(0,1fr)]">
       <section class="self-start rounded-2xl border border-[var(--color-line)] bg-white p-5">
-        <h2 class="mb-4 mt-0 text-sm font-bold text-[var(--color-ink)]">Profile photo</h2>
+        <h2 class="mb-4 mt-0 text-sm font-bold text-[var(--color-ink)]">Profile Photo</h2>
         <SettingsUserAvatar :image="user.image" />
       </section>
       <div class="space-y-5">
         <section class="rounded-2xl border border-[var(--color-line)] bg-white p-5 sm:p-6">
-          <h2 class="mb-4 mt-0 text-sm font-bold text-[var(--color-ink)]">Personal details</h2>
+          <h2 class="mb-4 mt-0 text-sm font-bold text-[var(--color-ink)]">Personal Details</h2>
           <SettingsUserDetails :user="user" />
         </section>
         <section class="rounded-2xl border border-[var(--color-line)] bg-white p-5 sm:p-6">

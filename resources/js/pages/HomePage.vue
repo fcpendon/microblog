@@ -30,7 +30,7 @@ function addPost(post) {
     </section>
     <aside class="hidden self-start xl:col-start-3 xl:block xl:w-full xl:max-w-[17rem] xl:justify-self-end">
       <div class="rounded-2xl border border-[var(--color-line)] bg-white p-5">
-        <h2 class="m-0 text-sm font-bold text-[var(--color-ink)]">Your account</h2>
+        <h2 class="m-0 text-sm font-bold text-[var(--color-ink)]">Your Account</h2>
         <RouterLink :to="{ name: 'profile', params: { username: user.username } }"
           class="mt-4 flex items-center gap-3 rounded-xl p-2 text-[var(--color-ink)] no-underline hover:bg-[var(--color-canvas)]">
           <ImagePlaceholder :image="user.public_image_path" :maxSize="44" />
@@ -42,7 +42,7 @@ function addPost(post) {
         </RouterLink>
         <RouterLink :to="{ name: 'settings' }"
           class="mt-2 block border-t border-[var(--color-line)] px-2 pt-3 text-xs font-bold text-[var(--color-brand)] no-underline hover:underline">
-          Account settings</RouterLink>
+          Account Settings</RouterLink>
       </div>
     </aside>
   </div>
