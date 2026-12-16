@@ -46,7 +46,7 @@ class PostController extends Controller
         return new PostResource(
             $this->postService->create(
                 $request->validated(),
-                $request->file('image')
+                $request->file('images', [])
             )
         );
     }
@@ -59,7 +59,7 @@ class PostController extends Controller
         return new PostResource(
             $this->postService->update(
                 $request->validated(),
-                $request->file('image'),
+                $request->file('images', []),
                 $post
             )
         );

@@ -14,7 +14,7 @@ const { user } = storeToRefs(auth);
 const notifications = useNotificationStore();
 const avatar = ref(null);
 const { objectUrl: imagePreview, resetObjectUrl, setObjectUrlFromFile } = useObjectUrl(props.image);
-const { formElement, validateForm } = useFormValidation(avatar);
+const { formElement, validateForm } = useFormValidation();
 const disableUpload = ref(false);
 const validationRules = {
   avatar: [
@@ -39,7 +39,7 @@ function resetAvatar() {
 }
 
 async function uploadAvatar() {
-  if (!validateForm(validationRules)) {
+  if (!validateForm(validationRules, { avatar: avatar.value })) {
     return;
   }
 

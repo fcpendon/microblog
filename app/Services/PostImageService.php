@@ -15,15 +15,13 @@ class PostImageService
         $post->images()->create($data);
     }
 
-    public function update(Post $post, UploadedFile $image): void
+    public function delete(Post $post, ?array $imageIds = []): void
     {
-        $this->delete($post);
-        $this->create($post, $image);
-    }
-
-    public function delete(Post $post): void
-    {
-        $post_images = $post->images()->get();
+        $post_images = $post->images()
+            ->when($imageIds, function ($query, $imageIds) {
+                $query->whereIn('id', $imageIds);
+            })
+            ->get();
 
         foreach ($post_images as $post_image) {
             $this->storageService->delete($post_image->image_path);

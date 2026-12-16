@@ -2,6 +2,7 @@
 import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import ImageGallery from '../components/ImageGallery.vue';
 import ImagePlaceholder from '../components/ImagePlaceholder.vue';
 import PostForm from '../components/PostForm.vue';
 import PostList from '../components/PostList.vue';
@@ -41,7 +42,12 @@ async function loadProfile() {
       class="mx-auto w-full max-w-2xl overflow-hidden border-y border-[var(--color-line)] bg-white sm:rounded-2xl sm:border">
       <header class="border-b border-[var(--color-line)] py-4 px-6">
         <div class="flex items-center gap-4">
-          <ImagePlaceholder :image="user.public_image_path" :maxSize="96" />
+          <ImageGallery v-if="user.public_image_path" :images="[{ public_image_path: user.public_image_path, alt: `${user.name}'s profile photo` }]">
+            <template #image>
+              <ImagePlaceholder :image="user.public_image_path" :maxSize="96" />
+            </template>
+          </ImageGallery>
+          <ImagePlaceholder v-else :maxSize="96" />
           <div class="min-w-0">
             <p class="m-0 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-brand)]">Profile</p>
             <h1 class="mb-0 mt-1 text-2xl font-bold tracking-tight text-[var(--color-ink)]">{{ user.name }}</h1>

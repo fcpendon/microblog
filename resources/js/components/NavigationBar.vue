@@ -1,8 +1,8 @@
 <script setup>
 import { Settings2, UserRound } from '@lucide/vue';
 import { storeToRefs } from 'pinia';
-import NavigationBarSearchBar from './NavigationBarSearchBar.vue';
 import NavigationBarLogout from './NavigationBarLogout.vue';
+import NavigationBarSearchBar from './NavigationBarSearchBar.vue';
 import { useAuthStore } from '../stores/auth';
 
 const auth = useAuthStore();

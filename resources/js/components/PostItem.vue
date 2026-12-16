@@ -1,6 +1,7 @@
 <script setup>
-import ImagePlaceholder from './ImagePlaceholder.vue';
 import CommentList from './CommentList.vue';
+import ImageGallery from './ImageGallery.vue';
+import ImagePlaceholder from './ImagePlaceholder.vue';
 import PostDelete from './PostDelete.vue';
 import PostEdit from './PostEdit.vue';
 import PostLike from './PostLike.vue';
@@ -28,11 +29,7 @@ const emit = defineEmits(['postUpdated', 'postDeleted']);
         </div>
         <p class="mb-0 mt-3 whitespace-pre-wrap break-words text-[15px] leading-6 text-[var(--color-ink)]">{{
           post.content }}</p>
-        <div v-if="post.images.length" class="mt-4 space-y-2 overflow-hidden rounded-2xl">
-          <img v-for="image in post.images" :key="image.id"
-            class="max-h-[34rem] w-full bg-[var(--color-canvas)] object-contain" :src="image.public_image_path"
-            alt="Image attached to post" loading="lazy" />
-        </div>
+        <ImageGallery v-if="post.images.length" :images="post.images" justified class="mt-4 overflow-hidden rounded-2xl" />
         <CommentList :post="post">
           <template #like>
             <PostLike :post="post" />

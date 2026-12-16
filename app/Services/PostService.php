@@ -44,12 +44,13 @@ class PostService
      * Create a post for the authenticated user.
      *
      * @param  array<string, mixed>  $data
+     * @param  array<int, UploadedFile>  $images
      */
-    public function create(array $data, ?UploadedFile $image): Post
+    public function create(array $data, array $images): Post
     {
         $post = Post::create([...$data, 'user_id' => Auth::id()]);
 
-        if ($image) {
+        foreach ($images as $image) {
             $this->postImageService->create($post, $image);
         }
 
@@ -60,17 +61,18 @@ class PostService
      * Update a post owned by the authenticated user.
      *
      * @param  array<string, mixed>  $data
+     * @param  array<int, UploadedFile>  $images
      */
-    public function update(array $data, ?UploadedFile $image, Post $post): Post
+    public function update(array $data, array $images, Post $post): Post
     {
         $post = $this->findOwnPost($post);
         $post->update($data);
 
-        if ($image) {
-            $this->postImageService->update($post, $image);
-        } elseif (empty($data['old_image'])) {
-            $this->postImageService->delete($post);
+        foreach ($images as $image) {
+            $this->postImageService->create($post, $image);
         }
+
+        $this->postImageService->delete($post, $data['removed_image_ids'] ?? []);
 
         return $this->loadPost($post);
     }

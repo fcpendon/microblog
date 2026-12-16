@@ -1,9 +1,9 @@
 <script setup>
 import { ref } from 'vue';
-import ImagePlaceholder from './ImagePlaceholder.vue';
 import CommentDelete from './CommentDelete.vue';
 import CommentEdit from './CommentEdit.vue';
 import CommentLike from './CommentLike.vue';
+import ImagePlaceholder from './ImagePlaceholder.vue';
 
 defineProps({ comment: { type: Object, required: true } });
 const emit = defineEmits(['commentDeleted', 'commentUpdated']);
