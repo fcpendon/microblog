@@ -10,7 +10,7 @@ This started as a capstone project on one of my previous companies to showcase m
 ## Requirements
 
 - Docker and Docker Compose
-- PHP 8.2 or newer (or use the PHP 8.2 Sail container for Composer commands)
+- PHP 8.3 or newer (or use the PHP 8.3 Sail container for Composer commands)
 - Composer
 - Git
 

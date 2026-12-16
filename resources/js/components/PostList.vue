@@ -27,7 +27,7 @@ async function fetchLatestPosts() {
   errorMessage.value = '';
 
   try {
-    const response = await axios.get(`/api/posts/${route.params.username ?? ''}`, {
+    const response = await axios.get(`/api/posts${route.params.username ? `/${route.params.username}` : ''}`, {
       params: { offset: posts.value.length, limit: postsPerFetch },
     });
     const newPosts = response.data.data;
